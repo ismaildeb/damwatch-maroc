@@ -1,0 +1,33 @@
+project: damwatch-maroc
+
+period:
+  start: "2017-01-01"
+  end: null            # null = jusqu'à aujourd'hui
+
+sentinel2:
+  stac_url: "https://planetarycomputer.microsoft.com/api/stac/v1"
+  collection: "sentinel-2-l2a"
+  bands: [B02, B03, B04, B08, B11, SCL]
+  max_cloud_cover: 40  # % sur la tuile, filtrage fin ensuite via SCL
+  resolution: 10       # mètres
+
+# Barrages ciblés : contour de la retenue = relation OpenStreetMap (vérifiée le 2026-12-11).
+# Les contours OSM représentent la retenue pleine ; on les élargit d'une marge (aoi_buffer_m)
+# pour définir la zone d'intérêt satellite.
+aoi_buffer_m: 1000
+dams:
+  - {id: al_massira,       name: "Al Massira",                 osm_relation: 2779651}
+  - {id: al_wahda,         name: "Al Wahda",                   osm_relation: 1365068}
+  - {id: bin_el_ouidane,   name: "Bin El Ouidane",             osm_relation: 3362564}
+  - {id: idriss_1er,       name: "Idriss 1er",                 osm_relation: 3280908}
+  - {id: ahmed_el_hansali, name: "Ahmed El Hansali",           osm_relation: 3422414}
+  - {id: oued_el_makhazine, name: "Oued El Makhazine",         osm_relation: 10395490}
+  - {id: mansour_eddahbi,  name: "Al Mansour Eddahbi",         osm_relation: 1431015}
+  - {id: youssef_ben_tachfine, name: "Youssef Ben Tachfine",   osm_relation: 1354186}
+  - {id: smba,             name: "Sidi Mohammed Ben Abdellah", osm_relation: 1405317}
+  - {id: hassan_addakhil,  name: "Al Hassan Addakhil",         osm_relation: 1268663}
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed

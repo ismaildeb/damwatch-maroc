@@ -1,0 +1,12 @@
+[project]
+name = "damwatch"
+version = "0.1.0"
+description = "Suivi satellite des barrages marocains (Sentinel-2, segmentation de l'eau)"
+requires-python = ">=3.11"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

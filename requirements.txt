@@ -1,0 +1,42 @@
+# Données géospatiales
+pystac-client
+planetary-computer
+odc-stac
+rioxarray
+rasterio
+xarray
+zarr
+geopandas
+shapely
+requests
+
+# Calcul
+numpy
+pandas
+pyarrow
+dask[distributed]
+pyspark
+scikit-image
+
+# Deep learning (installer torch selon CPU/GPU : https://pytorch.org)
+torch
+torchvision
+segmentation-models-pytorch
+mlflow
+
+# Exposition
+fastapi
+uvicorn
+streamlit
+folium
+streamlit-folium
+plotly
+
+# Outils
+pyyaml
+truststore
+jupyter
+ipykernel
+nbformat
+matplotlib
+pytest
