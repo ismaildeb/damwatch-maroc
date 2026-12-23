@@ -1,0 +1,69 @@
+# DamWatch Maroc — stack complète en local.
+#
+#   docker compose up -d --build
+#
+#   Airflow    http://localhost:8080   (utilisateur admin, mot de passe : docker compose logs airflow | findstr password)
+#   API        http://localhost:8010/docs
+#   Dashboard  http://localhost:8510
+#   PostGIS    localhost:5433  base damwatch / utilisateur damwatch
+#   Ports modifiables dans .env (AIRFLOW_PORT, API_PORT, DASHBOARD_PORT, POSTGIS_PORT) en cas de conflit.
+#
+# Le dépôt est monté dans les conteneurs (/opt/project) : données, masques et figures restent sur l'hôte,
+# partagés avec l'exécution hors Docker.
+
+x-project: &project
+  volumes:
+    - .:/opt/project
+    - ./.certs:/certs:ro            # autorités de certification de l'hôte (proxy/antivirus TLS), si exportées
+  environment: &env
+    PYTHONPATH: /opt/project/src
+    DAMWATCH_CA_BUNDLE: /certs/ca_bundle.pem
+    DATABASE_URL: postgresql+psycopg2://damwatch:${POSTGRES_PASSWORD:-damwatch}@postgis:5432/damwatch
+
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: damwatch
+      POSTGRES_USER: damwatch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-damwatch}
+    ports: ["${POSTGIS_PORT:-5433}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U damwatch -d damwatch"]
+      interval: 5s
+      retries: 20
+
+  airflow:
+    build: {context: ., dockerfile: docker/airflow.Dockerfile}
+    command: standalone             # scheduler + webserver + triggerer dans un conteneur (usage local)
+    <<: *project
+    environment:
+      <<: *env
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://damwatch:${POSTGRES_PASSWORD:-damwatch}@postgis:5432/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      DAMWATCH_PARALLEL: ${DAMWATCH_PARALLEL:-2}
+    ports: ["${AIRFLOW_PORT:-8080}:8080"]
+    depends_on:
+      postgis: {condition: service_healthy}
+
+  api:
+    build: .
+    <<: *project
+    ports: ["${API_PORT:-8010}:8000"]
+    depends_on: [postgis]
+
+  dashboard:
+    build: .
+    <<: *project
+    command: ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501",
+              "--server.headless=true"]
+    ports: ["${DASHBOARD_PORT:-8510}:8501"]
+
+volumes:
+  pgdata:

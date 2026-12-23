@@ -16,5 +16,8 @@ mlruns/
 mlartifacts/
 models/*.pt
 
+logs/
+
 # Certificats exportés localement
 .certs/
+mlflow.db

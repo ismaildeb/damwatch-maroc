@@ -1,0 +1,32 @@
+# Dépendances d'exécution (pipeline, PostGIS, API, dashboard) — sans PyTorch ni Jupyter.
+# Versions figées sur l'environnement de développement où le projet a été validé.
+pystac-client==0.9.1
+planetary-computer==1.0.0
+odc-stac==0.5.3
+odc-geo==0.5.4
+rioxarray==0.19.0
+rasterio==1.4.4
+xarray==2026.9.0
+geopandas==1.2.1
+shapely==2.2.0
+pyproj==3.7.2
+requests==2.34.2
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.17.1
+scikit-image==0.26.0
+matplotlib==3.11.2
+pillow==13.0.0
+pyyaml==6.0.4
+truststore==0.10.5
+sqlalchemy==2.1.10
+geoalchemy2==0.21.0
+psycopg2-binary==2.9.13
+fastapi==0.168.0
+uvicorn==0.56.0
+httpx==0.29.0
+streamlit==1.68.0
+streamlit-folium==0.28.1
+folium==1.0.0
+plotly==7.2.0

@@ -1,0 +1,87 @@
+[
+  {
+    "epoch": 1,
+    "loss": 0.7207,
+    "valid_iou": 0.7294
+  },
+  {
+    "epoch": 2,
+    "loss": 0.4642,
+    "valid_iou": 0.7141
+  },
+  {
+    "epoch": 3,
+    "loss": 0.4601,
+    "valid_iou": 0.7481
+  },
+  {
+    "epoch": 4,
+    "loss": 0.4289,
+    "valid_iou": 0.7152
+  },
+  {
+    "epoch": 5,
+    "loss": 0.3731,
+    "valid_iou": 0.7278
+  },
+  {
+    "epoch": 6,
+    "loss": 0.3871,
+    "valid_iou": 0.7345
+  },
+  {
+    "epoch": 7,
+    "loss": 0.3652,
+    "valid_iou": 0.7591
+  },
+  {
+    "epoch": 8,
+    "loss": 0.3604,
+    "valid_iou": 0.7571
+  },
+  {
+    "epoch": 9,
+    "loss": 0.3201,
+    "valid_iou": 0.7454
+  },
+  {
+    "epoch": 10,
+    "loss": 0.3593,
+    "valid_iou": 0.795
+  },
+  {
+    "epoch": 11,
+    "loss": 0.3334,
+    "valid_iou": 0.8157
+  },
+  {
+    "epoch": 12,
+    "loss": 0.3191,
+    "valid_iou": 0.7529
+  },
+  {
+    "epoch": 13,
+    "loss": 0.3044,
+    "valid_iou": 0.7463
+  },
+  {
+    "epoch": 14,
+    "loss": 0.3131,
+    "valid_iou": 0.7824
+  },
+  {
+    "epoch": 15,
+    "loss": 0.2845,
+    "valid_iou": 0.7709
+  },
+  {
+    "epoch": 16,
+    "loss": 0.2974,
+    "valid_iou": 0.8011
+  },
+  {
+    "epoch": 17,
+    "loss": 0.299,
+    "valid_iou": 0.7979
+  }
+]

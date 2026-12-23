@@ -28,7 +28,12 @@ def use_system_certificates() -> None:
         truststore.inject_into_ssl()
     except ImportError:
         pass
-    if sys.platform == "win32" and "CURL_CA_BUNDLE" not in os.environ:
+    # Conteneurs : bundle exporté depuis l'hôte Windows (monté via docker-compose), s'il existe.
+    mounted = Path(os.environ.get("DAMWATCH_CA_BUNDLE", "/nonexistent"))
+    if mounted.is_file():
+        for var in ("CURL_CA_BUNDLE", "GDAL_CURL_CA_BUNDLE", "REQUESTS_CA_BUNDLE", "SSL_CERT_FILE"):
+            os.environ.setdefault(var, str(mounted))
+    elif sys.platform == "win32" and "CURL_CA_BUNDLE" not in os.environ:
         bundle = _windows_ca_bundle()
         os.environ["CURL_CA_BUNDLE"] = str(bundle)
         os.environ["GDAL_CURL_CA_BUNDLE"] = str(bundle)

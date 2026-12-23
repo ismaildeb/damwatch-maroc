@@ -1,0 +1,5 @@
+dam_id,method,dates,pearson_r,p_value,spearman_rho,km2_par_mm3,intercept_km2,reserve_min,reserve_max,surface_min,surface_max
+lalla_takerkoust,MNDWI + Otsu,18,-0.086,0.73,0.195,-0.0214,3.547,31.088,42.024,0.2695,4.0051
+lalla_takerkoust,SWIR (B11) + Otsu,18,0.799,6.9e-05,0.879,0.0847,1.144,31.088,42.024,3.3019,5.0161
+yacoub_el_mansour,MNDWI + Otsu,4,-0.381,0.62,-0.4,-0.0626,4.93,43.312,49.396,1.2697,2.4174
+yacoub_el_mansour,SWIR (B11) + Otsu,4,-0.122,0.88,-0.2,-0.0076,2.714,43.312,49.396,2.1096,2.5721

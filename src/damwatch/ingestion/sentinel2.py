@@ -12,7 +12,7 @@ from shapely.geometry import mapping
 
 from damwatch.config import load_settings, use_system_certificates
 
-REFLECTANCE_BANDS = ["B02", "B03", "B04", "B08", "B11"]
+REFLECTANCE_BANDS = ["B02", "B03", "B04", "B08", "B11", "B12"]
 # Classes SCL considérées comme valides (végétation, sol nu, eau, non classé) ; le reste = nuages, ombres, neige, défauts.
 SCL_VALID = [4, 5, 6, 7]
 
@@ -48,10 +48,31 @@ def _baseline_offset(item: pystac.Item) -> int:
         return 0
 
 
+def _tile(item: pystac.Item) -> str:
+    return item.properties.get("s2:mgrs_tile") or item.id.split("_")[4]
+
+
+def dedupe_reprocessed(items: list[pystac.Item]) -> list[pystac.Item]:
+    """Une seule version par tuile et par date : la plus récemment traitée.
+
+    L'archive Sentinel-2 a été retraitée (baseline 04.00+, avec décalage +1000) : certaines dates antérieures à 2022
+    existent en double dans le catalogue, en 03.00 et en 04.00. Les mosaïquer ensemble mélange des pixels avec et
+    sans décalage alors qu'un seul offset est appliqué — ex. Al Massira 2021-12-12, scène entière faussée.
+    """
+    best: dict[tuple[str, str], pystac.Item] = {}
+    for it in items:
+        key = (it.datetime.strftime("%Y-%m-%d"), _tile(it))
+        version = (it.properties.get("s2:processing_baseline", "0"), it.id.rsplit("_", 1)[-1])
+        if key not in best or version > (best[key].properties.get("s2:processing_baseline", "0"),
+                                         best[key].id.rsplit("_", 1)[-1]):
+            best[key] = it
+    return list(best.values())
+
+
 def group_by_day(items: list[pystac.Item]) -> dict[str, list[pystac.Item]]:
     """Regroupe les tuiles d'une même acquisition : une retenue peut chevaucher plusieurs tuiles MGRS."""
     days: dict[str, list[pystac.Item]] = {}
-    for it in items:
+    for it in dedupe_reprocessed(items):
         days.setdefault(it.datetime.strftime("%Y-%m-%d"), []).append(it)
     return days
 
