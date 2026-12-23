@@ -62,7 +62,8 @@ Un pool de 2 threads est mesuré comme optimal ; Dask n'apporterait rien sur une
 ## Semaine 5 — Exposition et finition (en avance)
 - [x] API FastAPI : `/dams`, `/dams/{id}`, `/timeseries`, `/mask` (PNG / GeoTIFF), `/change`, `/national` + tests
 - [x] Dashboard Streamlit : chiffres clés, courbe, avant/après, carte, classement, tableau
-- [ ] Tests, README avec GIF de démo, ligne de CV, post LinkedIn
+- [x] Tests, README avec GIF de démo, ligne de CV
+- [ ] Publication GitHub, post LinkedIn
 - **Livrable** : démo publique + dépôt GitHub propre
 
 ## Bonus (si le temps le permet)

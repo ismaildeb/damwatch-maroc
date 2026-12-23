@@ -4,6 +4,8 @@
 > à partir d'images Sentinel-2, et suivre l'impact de la sécheresse — avec un pipeline
 > Big Data de bout en bout et un modèle de segmentation deep learning.
 
+![Démo du dashboard](docs/figures/dashboard_demo.gif)
+
 ## Problème
 
 Le Maroc traverse une sécheresse structurelle : le taux de remplissage des barrages est
